@@ -2,11 +2,13 @@
 /**
     PALETAS DE CORES PARA EXPLORAR:
 
+#d62e2e -> vermelho
 #ea0063 -> rosa choque 
 #b8136f -> rosa mais roxeado
 #a35481 -> roxo
 #fbc5d8 -> rosa/roxo clareado
 #d6e6b7 -> um verde bebe
+#c6d8c0 -> verde bebe
 #f1ffd5 -> um branco beje
 
 */
@@ -38,6 +40,16 @@ body{
     background-repeat: no-repeat;
 }
 
+/*inicialmente nao vamos mostrar as labels...*/
+
+#observation{
+    display:none;
+    color: black;
+}
+
+#validateFields{
+    display:none;
+}
 
 .container{
 

@@ -1,69 +1,65 @@
 <?php
 
-/**
- * Classe com a principal função de rotear as views do nosso sitemas
- */
-class Router{   
+    /**
+     * Roteia as views do sistema.
+     * Protege rotas autenticadas checando $_SESSION['api_token'].
+     */
+    class Router {
 
-    // readonly: instância, atributos que sao setado uma vez no construtor
-    private readonly string $baseUrl;
-    private readonly string $url;
-    private readonly string $absoluteRelativePath;
+        private readonly string $baseUrl;
+        private readonly string $url;
+        private readonly string $viewsPath;
 
-    public function __construct(string $uri)
-    {   
-        # $_SERVER['SCRIPT_NAME'] == é o caminho do script em execução, a partir da raiz do documento (o que o navegador viu na URL), não o caminho físico no disco.
-        $this->baseUrl = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
-        $this->url = $uri;
-        $this->absoluteRelativePath = dirname(__DIR__).DIRECTORY_SEPARATOR."view";
-    }
+        // Rotas que exigem login
+        private const AUTH_REQUIRED = [
+            'dashboard'
+        ];
 
+        // Rotas públicas (qualquer pessoa acessa)
+        private const PUBLIC_ROUTES = [
+            'home', 'login'
+        ];
 
-    public function redirect():void{
-
-        # se a url for vazia, vamos redirecionar para home automaticamente para página HOME.php
-        if (empty($this->url)){
-
-            $redirectHome = $this->baseUrl . '/home';
-
-            header(
-                "Location: $redirectHome",
-                true,
-                301 # move permanentemente...
-            );
-
-            exit; 
+        public function __construct(string $uri) {
+            
+            $this->baseUrl = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+            $this->url = $uri;
+            $this->viewsPath = dirname(__DIR__) . '/view';
         }
 
-        # Agora vamos obter da URL a pagina  solicitada (recurso sendo acessado) 
-        # e procurar se ela existe no sistema de arquivos interno fora do public para 
-        # redenrizar...s
+        public function redirect(): void {
 
-        foreach (scandir($this->absoluteRelativePath) as $file) {
-
-            if ($file === '.' || $file === '..') {
-                continue;
+            // URL vazia → home
+            if (empty($this->url)) {
+                header("Location: {$this->baseUrl}/home", true, 301);
+                exit;
             }
 
-            if ( strtolower($file) === strtolower($this->url) . '.php'
-            ) {
-                require_once $this->absoluteRelativePath . DIRECTORY_SEPARATOR. $file;
+            $page = strtolower($this->url);
+
+        # --- PROTEÇÃO DE ROTA ---
+            
+            // Rota protegida e sem token → manda pro login
+            if (in_array($page, self::AUTH_REQUIRED)) {
+                
+                if (!isset($_SESSION['api_token'])) {
+                    header("Location: {$this->baseUrl}/login", true, 302);
+                    exit;
+                }
+            
+            }
+
+            // ─── RENDERIZAÇÃO ───
+            $viewFile = $this->viewsPath . '/' . $page . '.php';
+
+            if (file_exists($viewFile)) {
+                require_once $viewFile;
                 return;
             }
-    
+
+            // 404
+            http_response_code(404);
+            require_once $this->viewsPath . '/404.php';
+            exit;
         }
-
-        # se nao encontrarmos nada... vamos inficar como recurso nao encontrado!
-        http_response_code(404);
-
-        # criar no futuro uma tela de recurso nao encontrado!
-        # echo "Recurso não encontrado 404";
-
-        require_once $this->absoluteRelativePath . DIRECTORY_SEPARATOR. '404.php';
-        exit;
-
-    }
-
-}
-
-?>
+}   
