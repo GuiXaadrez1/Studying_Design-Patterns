@@ -1,0 +1,122 @@
+
+/**
+    PALETAS DE CORES PARA EXPLORAR:
+
+#ea0063 -> rosa choque 
+#b8136f -> rosa mais roxeado
+#a35481 -> roxo
+#fbc5d8 -> rosa/roxo clareado
+#d6e6b7 -> um verde bebe
+#f1ffd5 -> um branco beje
+
+*/
+
+/*--- IMPORTANDO NOSSAS FONTES ---*/
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Karla:ital,wght@0,200..800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+*{  
+    /*RESETA AS DIMENSOES DO DOCUMENTO HTML*/
+    margin: 0,0;
+    padding: 0,0;
+    box-sizing: border-box;
+    font-family: "Karla", sans-serif;
+    font-style: normal;
+    /*background-color: #ea0063;*/
+
+}
+
+body{
+
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background: url('../img/bglogin3.jpg');
+    border-radius: 10px;
+    background-repeat: no-repeat;
+}
+
+
+.container{
+
+    width: 420px;
+    /*background-color: transparent;*/
+    background-color: #fbc5d8;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    /*color: #f1ffd5;*/
+    /*color: #d6e6b7*/;
+    padding: 15px 20px;
+    box-shadow: 0 10px 30px;
+}
+
+/*--- Estilizando o H1 dentro o main content ---*/
+.container h1{
+    font-size: 36px;
+    text-align:center;
+}
+
+/* ---  ESTILIZACAO DO FORMULARIO --- */
+
+form{
+    display: flex;
+    flex-direction:column;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+form button{
+    width: 50%;
+    height: 50%;
+    background-color: #fff;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 40px;
+    outline: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: black;
+    padding: 20px 20px 20px 20px;
+}
+
+form button:hover{
+    background-color: #a35481;
+    border: 2px solid rgba(255,255,255,0.2);
+    color: #fff;
+    transition: 0.5;
+}
+
+.input-box{
+
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 10px 0;
+}
+
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background-color:#f1ffd5;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 40px;
+    outline: none;
+    font-size: 16px;
+    color: black;
+    padding: 10px 10px 10px 10px;
+}
+
+.input-box input::placeholder{
+    color: black;
+}
+
+.input-box i{
+
+    position:absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+
+}
