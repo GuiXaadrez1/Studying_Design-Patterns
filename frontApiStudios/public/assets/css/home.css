@@ -1,0 +1,79 @@
+
+/**
+    PALETAS DE CORES PARA EXPLORAR:
+
+Tom base: Rosa/Magenta
+
+    #d62e2e -> Vermelho puro - tom clássico, saturado e forte
+    #ea0063 -> Rosa choque - vibrante, com destaque e energia
+    #b8136f -> Rosa mais escuro/roxeado - tom entre magenta e vinho, mais sofisticado
+    #a35481 -> Rosa antigo/roxo - dessaturado, elegante, menos intenso
+
+Claros do rosa
+
+    #fbc5d8 -> Rosa pastel claro - suave, quase rosa-bebê com fundo puxado pro roxo
+    #ffefff -> Rosa bem clarinho - quase branco com leve toque rosado/lavanda
+
+Tom base: Verde
+
+    #d6e6b7 -> Verde claro vibrante - amarelado, fresco, mais saturado
+    #c6d8c0 -> Verde suave - mais acinzentado, menos chamativo
+    #f1ffd5 -> Verde bem claro - quase off-white com fundo verde/amarelado
+
+Tom base: Tom base: Lilás/Roxo claro
+
+    #e5bdec -> Lilás claro - roxo suave e delicado
+    #d7a4e3 -> Lilás médio - um pouco mais saturado que o anterior
+    #ca8bd9 -> Lilás/Orquídea - o mais saturado do grupo lilás, ainda assim suave
+
+*/
+
+/*--- IMPORTANDO NOSSAS FONTES ---*/
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Karla:ital,wght@0,200..800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+*{  
+    /*RESETA AS DIMENSOES DO DOCUMENTO HTML*/
+    margin: 0,0;
+    padding: 0,0;
+    box-sizing: border-box;
+    font-family: "Karla", sans-serif;
+    font-style: normal;
+    background-color: #ffefff;
+
+}
+
+body{
+    min-height: 100hv;
+}
+
+
+nav{
+    display: flex;
+    justify-content: flex-end;
+    background-color: #a35481;
+}
+
+nav ul{
+    width:100%;
+    list-style:none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background-color: #a35481;
+}
+
+nav li{
+    height: 60px;
+    background-color: #a35481;
+}
+
+nav a{
+    display: flex;
+    height: 100%;
+    padding: 0 30px;
+    text-decoration: none;
+    align-items: center;
+    background-color: #a35481;
+    color: #ffefff;
+    font-size: 20px;
+}
